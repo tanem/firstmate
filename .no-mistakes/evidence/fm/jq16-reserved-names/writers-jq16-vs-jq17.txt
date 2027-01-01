@@ -1,0 +1,49 @@
+===== base commit, Debian 12 jq 1.6
+## jq-1.6
+jq: error: syntax error, unexpected end, expecting IDENT or __loc__ (Unix shell quoting issues?) at <top-level>, line 3:
+  {hooks: {SessionStart: hook($start), UserPromptSubmit: hook($submit), Stop: hook($stop), SessionEnd: hook($end)}}                                                                                                             
+jq: 1 compile error
+cortex writer exit=3
+jq: error: syntax error, unexpected end, expecting IDENT or __loc__ (Unix shell quoting issues?) at <top-level>, line 5:
+      Stop: hook($stop), StopFailure: hook($failure), SessionEnd: hook($end)}}                                                                        
+jq: 1 compile error
+abacus writer exit=1
+===== head commit, Debian 12 jq 1.6
+## jq-1.6
+cortex writer exit=0
+abacus writer exit=0
+worker.abacusai-settings.json
+worker.cortex-plugin
+===== base commit, macOS jq 1.7.1
+## jq-1.7.1-apple
+cortex writer exit=0
+abacus writer exit=0
+worker.abacusai-settings.json
+worker.cortex-plugin
+===== head commit, macOS jq 1.7.1
+## jq-1.7.1-apple
+cortex writer exit=0
+abacus writer exit=0
+worker.abacusai-settings.json
+worker.cortex-plugin
+===== generated files, sha256 (paths normalised)
+e781b49db845ad15f2c8c3c510a8b0dde2c6f6d668c056fa850b1f14eeab0dbe  base-17/abacus-settings.json
+2a6eb285271b13d4e7eb16063c1bf165bdf172fe9fe06fbb5ac11983c0e432ef  base-17/cortex-hooks.json
+e781b49db845ad15f2c8c3c510a8b0dde2c6f6d668c056fa850b1f14eeab0dbe  head-16/abacus-settings.json
+2a6eb285271b13d4e7eb16063c1bf165bdf172fe9fe06fbb5ac11983c0e432ef  head-16/cortex-hooks.json
+e781b49db845ad15f2c8c3c510a8b0dde2c6f6d668c056fa850b1f14eeab0dbe  head-17/abacus-settings.json
+2a6eb285271b13d4e7eb16063c1bf165bdf172fe9fe06fbb5ac11983c0e432ef  head-17/cortex-hooks.json
+===== head commit, jq 1.6: run the generated hooks
+cortex:
+  UserPromptSubmit  -> v1 seq=2 state=busy source=cortex-hook event=user-prompt-submit
+  Stop              -> v1 seq=3 state=idle source=cortex-hook event=stop
+  UserPromptSubmit  -> v1 seq=4 state=busy source=cortex-hook event=user-prompt-submit
+  SessionEnd        -> v1 seq=5 state=idle source=cortex-hook event=session-end
+abacusai:
+  UserPromptSubmit  -> v1 seq=2 state=busy source=abacusai-hook event=user-prompt-submit
+  PostToolUse       -> v1 seq=3 state=busy source=abacusai-hook event=post-tool-use
+  Stop              -> v1 seq=4 state=idle source=abacusai-hook event=stop
+  UserPromptSubmit  -> v1 seq=5 state=busy source=abacusai-hook event=user-prompt-submit
+  StopFailure       -> v1 seq=6 state=idle source=abacusai-hook event=stop-failure
+  UserPromptSubmit  -> v1 seq=7 state=busy source=abacusai-hook event=user-prompt-submit
+  SessionEnd        -> v1 seq=8 state=idle source=abacusai-hook event=session-end

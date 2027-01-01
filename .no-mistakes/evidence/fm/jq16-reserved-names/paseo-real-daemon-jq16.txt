@@ -1,0 +1,72 @@
+##### base: paseo 0.9.2, jq-1.6
+--- open two task tabs on this home's clone
+  workspaces:
+{"workspaceId":"wks_a91f35a774c2afb5","name":"firstmate","cwd":"/tmp/lab-base/projects/demo"}
+  projects:
+{"projectId":"prj_1883225c9d2bd65e","path":"/tmp/lab-base/projects/demo"}
+  tabs:
+{"name":"fm-firstmate-7cfe339e-one","workspaceId":"wks_a91f35a774c2afb5"}
+{"name":"fm-firstmate-7cfe339e-two","workspaceId":"wks_a91f35a774c2afb5"}
+--- close the first task (sibling tab still open: workspace must stay)
+jq: error: syntax error, unexpected label, expecting IDENT or __loc__ (Unix shell quoting issues?) at <top-level>, line 1:
+.[] | select(.workspaceId == $id and .name == $label) | .cwd                                               
+jq: 1 compile error
+  kill exit=0
+  workspaces:
+{"workspaceId":"wks_a91f35a774c2afb5","name":"firstmate","cwd":"/tmp/lab-base/projects/demo"}
+  projects:
+{"projectId":"prj_1883225c9d2bd65e","path":"/tmp/lab-base/projects/demo"}
+  tabs:
+{"name":"fm-firstmate-7cfe339e-two","workspaceId":"wks_a91f35a774c2afb5"}
+--- close the last task (workspace and project should be retired)
+jq: error: syntax error, unexpected label, expecting IDENT or __loc__ (Unix shell quoting issues?) at <top-level>, line 1:
+.[] | select(.workspaceId == $id and .name == $label) | .cwd                                               
+jq: 1 compile error
+  kill exit=0
+  workspaces:
+{"workspaceId":"wks_a91f35a774c2afb5","name":"firstmate","cwd":"/tmp/lab-base/projects/demo"}
+  projects:
+{"projectId":"prj_1883225c9d2bd65e","path":"/tmp/lab-base/projects/demo"}
+  tabs:
+--- workspace with a human title must stay after its last tab closes
+jq: error: syntax error, unexpected label, expecting IDENT or __loc__ (Unix shell quoting issues?) at <top-level>, line 1:
+.[] | select(.workspaceId == $id and .name == $label) | .cwd                                               
+jq: 1 compile error
+  kill exit=0
+  workspaces:
+{"workspaceId":"wks_28c6dd98d34a4eb3","name":"Evidence Room","cwd":"/tmp/lab-base/projects/human"}
+{"workspaceId":"wks_a91f35a774c2afb5","name":"firstmate","cwd":"/tmp/lab-base/projects/demo"}
+  projects:
+{"projectId":"prj_1883225c9d2bd65e","path":"/tmp/lab-base/projects/demo"}
+{"projectId":"prj_fbe8e2074306bad7","path":"/tmp/lab-base/projects/human"}
+  tabs:
+
+##### head: paseo 0.9.2, jq-1.6
+--- open two task tabs on this home's clone
+  workspaces:
+{"workspaceId":"wks_78fa17ec8d1e76b9","name":"firstmate","cwd":"/tmp/lab-head/projects/demo"}
+  projects:
+{"projectId":"prj_7d918c88f1467d8b","path":"/tmp/lab-head/projects/demo"}
+  tabs:
+{"name":"fm-firstmate-764313d1-one","workspaceId":"wks_78fa17ec8d1e76b9"}
+{"name":"fm-firstmate-764313d1-two","workspaceId":"wks_78fa17ec8d1e76b9"}
+--- close the first task (sibling tab still open: workspace must stay)
+  kill exit=0
+  workspaces:
+{"workspaceId":"wks_78fa17ec8d1e76b9","name":"firstmate","cwd":"/tmp/lab-head/projects/demo"}
+  projects:
+{"projectId":"prj_7d918c88f1467d8b","path":"/tmp/lab-head/projects/demo"}
+  tabs:
+{"name":"fm-firstmate-764313d1-two","workspaceId":"wks_78fa17ec8d1e76b9"}
+--- close the last task (workspace and project should be retired)
+  kill exit=0
+  workspaces:
+  projects:
+  tabs:
+--- workspace with a human title must stay after its last tab closes
+  kill exit=0
+  workspaces:
+{"workspaceId":"wks_b15a698df6fd28df","name":"Evidence Room","cwd":"/tmp/lab-head/projects/human"}
+  projects:
+{"projectId":"prj_17832d6e62efb30a","path":"/tmp/lab-head/projects/human"}
+  tabs:
