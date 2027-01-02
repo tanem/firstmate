@@ -1,0 +1,7 @@
+== parent worker
+not ok - a worker that had judged the old lock abandoned removed the live owner's lock
+exit=1
+
+== fixed worker
+ok - a worker that judged a lock abandoned leaves the live owner that replaced it alone
+exit=0

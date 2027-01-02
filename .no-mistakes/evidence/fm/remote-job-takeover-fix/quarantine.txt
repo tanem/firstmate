@@ -1,0 +1,3 @@
+[fixed] crashed worker's job still running, lock quarantined
+[fixed] replacement exit=75: remote-job-worker: worker ownership is quarantined after an unconfirmed shutdown
+[fixed] RESULT: OK - quarantined lock left in place

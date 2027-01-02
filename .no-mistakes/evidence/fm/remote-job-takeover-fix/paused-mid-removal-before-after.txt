@@ -1,0 +1,16 @@
+[base] worker 90455 SIGKILLed; abandoned lock left behind naming pid 90455
+[base] worker A=92453 paused just before deleting the abandoned lock
+[base] worker B=93202 took the lock while A was paused mid-removal
+[base] B started job job-Dx9FhW
+[base] A released
+[base] workers running after release: 92453 93202; lock owner: 92453
+[base] job job-Dx9FhW finished: wait=0 exit=125
+[base] RESULT: VIOLATION - exactly one worker serves and the job completes
+
+[fixed] worker 90446 SIGKILLed; abandoned lock left behind naming pid 90446
+[fixed] worker A=92149 paused just before deleting the abandoned lock
+[fixed] worker B=93022 is still waiting for A (lock pid 90446)
+[fixed] A released
+[fixed] workers running after release: 92149; lock owner: 92149
+[fixed] job job-ViBzmS finished: wait=0 exit=0
+[fixed] RESULT: OK - exactly one worker serves and the job completes

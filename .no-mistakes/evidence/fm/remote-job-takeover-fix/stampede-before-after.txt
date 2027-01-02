@@ -1,0 +1,17 @@
+[base] round 1: 6 replacements -> running: 88989 89002 89007 89011; owner 88989; wait=0 exit=125; BAD stderr:    1 mkdir: TMP/sbase/queue/jobs/job-FkoXE8/.claim: File exists;   2 remote-job-worker: cannot acquire or safely reclaim worker ownership;   3 rmdir: TMP/sbase/queue/jobs/job-FkoXE8/.claim: No such file or directory;   2 rmdir: TMP/sbase/queue/worker.lock: No such file or directory;
+[base] round 2: 6 replacements -> running: 95538 95539 95540; owner 95538; wait=0 exit=125; BAD stderr:    1 TMP/sbase/root/bin/fm-remote-job-lib.sh: line 476: TMP/sbase/queue/jobs/job-2jbND8/.claim/owner: No such file or directory;   3 remote-job-worker: cannot acquire or safely reclaim worker ownership;   2 rmdir: TMP/sbase/queue/jobs/job-2jbND8/.claim: Directory not empty;   1 rmdir: TMP/sbase/queue/jobs/job-2jbND8/.claim: No such file or directory;   3 rmdir: TMP/sbase/queue/worker.lock: No such file or directory;
+[base] round 3: 6 replacements -> running: 1128 1132 1136 1139; owner 1128; wait=0 exit=125; BAD stderr:    1 TMP/sbase/root/bin/fm-remote-job-lib.sh: line 476: TMP/sbase/queue/jobs/job-4QB6mR/.claim/owner_start: No such file or directory;   2 remote-job-worker: cannot acquire or safely reclaim worker ownership;   2 rmdir: TMP/sbase/queue/jobs/job-4QB6mR/.claim: No such file or directory;   2 rmdir: TMP/sbase/queue/worker.lock: No such file or directory;
+[base] round 4: 6 replacements -> running: 8184 8188 8189; owner 8189; wait=0 exit=125; BAD stderr:    3 remote-job-worker: cannot acquire or safely reclaim worker ownership;   2 rmdir: TMP/sbase/queue/jobs/job-ogayTA/.claim: No such file or directory;   3 rmdir: TMP/sbase/queue/worker.lock: No such file or directory;
+[base] round 5: 6 replacements -> running: 11733 11736; owner 11736; wait=0 exit=125; BAD stderr:    1 TMP/sbase/root/bin/fm-remote-job-worker.sh: line 354: TMP/sbase/queue/jobs/job-tMpqoc/.claim/supervisor: No such file or directory;   1 mktemp: mkstemp failed on TMP/sbase/queue/jobs/job-tMpqoc/.claim/.owner.3a8NYH: No such file or directory;   4 remote-job-worker: cannot acquire or safely reclaim worker ownership;   4 rmdir: TMP/sbase/queue/worker.lock: No such file or directory;
+[base] round 6: 6 replacements -> running: 18452; owner 18452; wait=0 exit=0; ok stderr:    4 remote-job-worker: cannot acquire or safely reclaim worker ownership;   4 rmdir: TMP/sbase/queue/worker.lock: No such file or directory;
+[base] mutex leftovers: 
+[base] RESULT: VIOLATION - 5 of 6 rounds broke single ownership
+
+[fixed] round 1: 6 replacements -> running: 88952; owner 88952; wait=0 exit=0; ok 
+[fixed] round 2: 6 replacements -> running: 99345; owner 99345; wait=0 exit=0; ok 
+[fixed] round 3: 6 replacements -> running: 13221; owner 13221; wait=0 exit=0; ok 
+[fixed] round 4: 6 replacements -> running: 21024; owner 21024; wait=0 exit=0; ok 
+[fixed] round 5: 6 replacements -> running: 27067; owner 27067; wait=0 exit=0; ok 
+[fixed] round 6: 6 replacements -> running: 32319; owner 32319; wait=0 exit=0; ok 
+[fixed] mutex leftovers: 
+[fixed] RESULT: OK - 0 of 6 rounds broke single ownership

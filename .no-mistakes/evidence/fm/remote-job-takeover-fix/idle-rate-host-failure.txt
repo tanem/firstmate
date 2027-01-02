@@ -1,0 +1,25 @@
+== parent commit, full file
+not ok - the idle-rate worker did not become ready
+exit=1
+
+== fixed, full file, diagnostics added
+ok - a worker that judged a lock abandoned leaves the live owner that replaced it alone
+DIAG err:
+rm: Claude Code's rm check ran 200 times, each started from the one before, so it stopped here and this rm removed nothing.
+remote-job-worker: cannot acquire or safely reclaim worker ownership
+  PID ELAPSED STAT COMMAND
+exit=1
+
+== fixed, later cases run separately
+ok - an idle worker sleeps out a second between passes instead of busy-polling
+ok - an idle worker keeps its readiness heartbeat fresh between passes
+ok - an idle worker claims and publishes a staged job within a few seconds
+ok - an idle worker still repairs queue permissions and stops promptly on TERM
+ok - the fork-free state read keeps every malformed-record rejection
+ok - the builtin record reads bound bytes, not characters, in a UTF-8 locale
+ok - the lane scan reads staged records without execs and honors home isolation
+ok - a same-home queued command still preempts the poll through the builtin scan
+ok - the lane scan bounds argv in bytes, not characters, in a UTF-8 locale
+ok - barely healthy worker failures remain bounded by the restart guard
+ALL TESTS PASSED
+exit=0

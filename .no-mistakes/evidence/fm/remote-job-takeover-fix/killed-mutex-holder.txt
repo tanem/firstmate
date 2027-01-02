@@ -1,0 +1,8 @@
+[fixed] worker 62273 SIGKILLed; abandoned lock left behind naming pid 62273
+[fixed] A=62544 paused between deleting the owner record and the lock directory; mutex: worker.takeover worker.takeover.owner.62544.30990766 
+[fixed] abandoned lock still present: drwx------, files: 0
+[fixed] A SIGKILLed while holding the mutex; left: worker.takeover worker.takeover.owner.62544.30990766 
+[fixed] lock owner 62826, B=62826, log: 
+[fixed] job job-JG2p40 finished: wait=0 exit=0
+[fixed] mutex leftovers after recovery: 
+[fixed] RESULT: OK - replacement recovers from a worker that died holding the mutex

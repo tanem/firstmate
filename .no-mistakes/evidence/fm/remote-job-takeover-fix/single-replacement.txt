@@ -1,0 +1,4 @@
+[fixed] worker 90454 SIGKILLed; abandoned lock left behind naming pid 90454
+[fixed] lock owner now 92226, replacement is 92226
+[fixed] job job-nlFZjn finished: wait=0 exit=0
+[fixed] RESULT: OK - single replacement takes over and runs a job
